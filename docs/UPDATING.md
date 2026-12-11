@@ -26,7 +26,7 @@ Edit `experience`, `skills` and `profile` in the same file. The CV page uses the
 Push to GitHub and import the repo in Vercel (framework: Vite). `vercel.json` already handles page refreshes.
 
 ## Education, leadership and the CV
-`education` and `activities` in the same JSON file feed both the Stack & Experience page and the CV. Add a new object to either list and it appears in both. The CV is not limited to one page.
+`education`, `activities` (leadership), `certifications` (workshops and courses) and `hobbies` in the same JSON file feed both the Stack & Experience page and the CV. Add a new object to either list and it appears in both. The CV is not limited to one page.
 When a semester ends, update the "Undergraduate Student" entry in `experience` (courses completed and current).
 
 ## Cursor

@@ -86,9 +86,23 @@ export default function CV() {
         </section>
 
         <section>
-          <H>Leadership & Workshops</H>
+          <H>Leadership</H>
           {data.activities.map((a) => (
             <Row key={a.role} left={`${a.role}, ${a.org}`} right={a.period} />
+          ))}
+        </section>
+
+        <section>
+          <H>Workshops & Courses</H>
+          {data.certifications.map((x) => (
+            <Row key={x.title} left={`${x.title}, ${x.org}`} right={x.period} />
+          ))}
+        </section>
+
+        <section>
+          <H>Hobbies</H>
+          {data.hobbies.map((h) => (
+            <p key={h.name}><b>{h.name}:</b> {h.detail}</p>
           ))}
         </section>
       </article>

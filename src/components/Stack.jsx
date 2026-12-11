@@ -53,7 +53,7 @@ export default function Stack() {
         ))}
       </ol>
 
-      <h3 className="mb-4 mt-16 text-3xl font-bold" style={display}>Leadership & workshops</h3>
+      <h3 className="mb-4 mt-16 text-3xl font-bold" style={display}>Leadership</h3>
       <ol className="border-t" style={{ borderColor: C.ink }}>
         {data.activities.map((a) => (
           <li key={a.role} className="grid gap-2 border-b py-5 md:grid-cols-[10rem_1fr] md:gap-8" style={{ borderColor: C.line }}>
@@ -62,6 +62,26 @@ export default function Stack() {
           </li>
         ))}
       </ol>
+
+      <h3 className="mb-4 mt-16 text-3xl font-bold" style={display}>Workshops & courses</h3>
+      <ol className="border-t" style={{ borderColor: C.ink }}>
+        {data.certifications.map((c) => (
+          <li key={c.title} className="grid gap-2 border-b py-5 md:grid-cols-[10rem_1fr] md:gap-8" style={{ borderColor: C.line }}>
+            <p className="text-sm" style={{ ...mono, color: C.accent }}>{c.period}</p>
+            <p style={body}><span className="font-semibold">{c.title}</span>, {c.org}</p>
+          </li>
+        ))}
+      </ol>
+
+      <h3 className="mb-4 mt-16 text-3xl font-bold" style={display}>Hobbies</h3>
+      <ul className="grid gap-px border md:grid-cols-2" style={{ background: C.line, borderColor: C.line }}>
+        {data.hobbies.map((h) => (
+          <li key={h.name} className="p-6" style={{ background: C.stone }}>
+            <p className="mb-2 text-lg font-bold" style={display}>{h.name}</p>
+            <p className="text-[15px] leading-relaxed" style={body}>{h.detail}</p>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }

@@ -253,6 +253,13 @@
       "period": "Aug 2021 \u2013 May 2023",
       "details": "Played cricket tournaments and took part in a Spelling Bee competition.",
       "skills": "Mathematics"
+    },
+    {
+      "school": "Noor-ul-Quran",
+      "degree": "Hifz and Secondary Schooling",
+      "period": "Feb 2008 \u2013 Feb 2017",
+      "details": "Completed Hifz e Quran alongside secondary schooling.",
+      "skills": "Hifz e Quran"
     }
   ],
   "activities": [
@@ -270,16 +277,51 @@
       "role": "Junior Prefect, O Levels section",
       "org": "St. Patrick's High School",
       "period": "Aug 2022 \u2013 Jun 2023"
+    }
+  ],
+  "certifications": [
+    {
+      "title": "Workshop attended: Astro Lab",
+      "org": "Cedar College",
+      "period": "Nov 2024"
     },
     {
-      "role": "Workshops: Astro Lab, HTML/CSS/JS",
+      "title": "Web Development Course",
       "org": "Cedar College",
-      "period": "Oct \u2013 Nov 2024"
+      "period": "Nov 2024"
     },
     {
-      "role": "Workshops: QGIS, HTML, Graphix Lab 2.0 (graphic design)",
-      "org": "Cedar College",
-      "period": "Oct \u2013 Nov 2023"
+      "title": "Procom Competitive Programming 2026",
+      "org": "National University of Computer and Emerging Sciences",
+      "period": "Apr 2026"
+    },
+    {
+      "title": "Coders Cup 2026 - AI Hackathon",
+      "org": "National University of Computer and Emerging Sciences",
+      "period": "Nov 2026"
+    },
+    {
+      "title": "AI Hackathon, NASA Space Apps Challenge",
+      "org": "NASA International Space Apps Challenge",
+      "period": "Nov 2026"
+    }
+  ],
+  "hobbies": [
+    {
+      "name": "Cricket",
+      "detail": "Played for the Cedar College cricket team and in tape ball tournaments. I also enjoy keeping up with cricket news."
+    },
+    {
+      "name": "Graphic design and video editing",
+      "detail": "I create my own logos and edit photos, and served as a society Media Head at Cedar College."
+    },
+    {
+      "name": "Building apps",
+      "detail": "I build apps and tools for myself, my work, and my projects, exploring ideas through hands-on development."
+    },
+    {
+      "name": "Video games",
+      "detail": "I enjoy playing video games on my laptop, from story-driven adventures to competitive games."
     }
   ]
 }
