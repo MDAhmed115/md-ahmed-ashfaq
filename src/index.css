@@ -1,0 +1,56 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #F7F1E5;   /* warm ivory */
+  --ink: #0A0A0B;     /* electric black */
+  --stone: #EDE4D3;
+  --line: #D8CCB6;
+  --accent: #CC5533;  /* terracotta orange */
+}
+
+html, body { background: var(--paper); margin: 0; }
+body {
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3 { font-family: 'Space Grotesk', sans-serif; }
+code, .font-mono-ui { font-family: 'JetBrains Mono', monospace; }
+* { -webkit-tap-highlight-color: transparent; }
+
+/* Custom cursor set (public/cursors): dark dot on light surfaces, light dot on dark surfaces */
+html, body { cursor: image-set(url('/cursors/dark/normal.png') 1x, url('/cursors/dark/normal@2x.png') 2x) 16 16, auto; }
+a, button, [role="button"], summary, label, select, .cursor-pointer, .cursor-link, .cursor-link * { cursor: image-set(url('/cursors/dark/link.png') 1x, url('/cursors/dark/link@2x.png') 2x) 16 16, pointer; }
+button:disabled, [aria-disabled="true"] { cursor: image-set(url('/cursors/dark/unavailable.png') 1x, url('/cursors/dark/unavailable@2x.png') 2x) 16 16, not-allowed; }
+.cursor-grab, .cursor-grabbing { cursor: image-set(url('/cursors/dark/move.png') 1x, url('/cursors/dark/move@2x.png') 2x) 16 16, move; }
+input, textarea, [contenteditable] { cursor: image-set(url('/cursors/dark/text.png') 1x, url('/cursors/dark/text@2x.png') 2x) 16 16, text; }
+.dk-link, .dk-link * { cursor: image-set(url('/cursors/light/link.png') 1x, url('/cursors/light/link@2x.png') 2x) 16 16, pointer !important; }
+.dk-move, .dk-move * { cursor: image-set(url('/cursors/light/move.png') 1x, url('/cursors/light/move@2x.png') 2x) 16 16, move !important; }
+
+.scroll-x { scrollbar-width: none; }
+.scroll-x::-webkit-scrollbar { display: none; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.hero-name { font-size: clamp(2.6rem, 12vw, 5.5rem); }
+@media (min-width: 768px) {
+  .hero-name { font-size: clamp(3rem, calc((75vw - 10rem) / 6.3), 9rem); }
+}
+
+@media print {
+  @page { size: A4; margin: 12mm; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .no-print { display: none !important; }
+  html, body, .app-root { background: #fff !important; padding: 0 !important; }
+  .cv-wrap { padding: 0 !important; }
+  .cv-sheet {
+    border: 0 !important; box-shadow: none !important; padding: 0 !important;
+    max-width: none !important; margin: 0 !important; background: #fff !important;
+    font-size: 9.8pt !important; line-height: 1.4 !important;
+  }
+  .cv-sheet h1 { font-size: 20pt !important; }
+  .cv-sheet a { color: #0A0A0B !important; text-decoration: none !important; }
+  .cv-sheet .cv-item { break-inside: avoid; }
+  .cv-sheet h2 { break-after: avoid; }
+}
