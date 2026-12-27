@@ -292,48 +292,20 @@ input, textarea, [contenteditable] {
   animation: brassPulse 2.1s ease-in-out infinite;
 }
 
-/* Exact 16:9 photo stage locked to door-ref.jpg (1024x576) */
+/* Exact 16:9 photo stage locked to door-ref.jpg (1024x576) — desktop mode on all devices */
 .door-photo-stage {
   position: relative;
   flex-shrink: 0;
-  /* Desktop/laptop: cover full viewport edge-to-edge */
   width: max(100vw, 177.7778vh);
   aspect-ratio: 16 / 9;
 }
 
-/* Portrait / mobile: full viewport height, ZERO black bars, scroll horizontally to see the entire wall! */
-@media (max-aspect-ratio: 1 / 1) {
-  .door-photo-stage {
-    height: 100vh;
-    height: 100dvh;
-    width: auto;
-    min-width: 177.7778vh;
-    min-width: 177.7778dvh;
-    aspect-ratio: 16 / 9;
-    transform: none;
-  }
-}
-
-/* Exact 16:9 photo stage locked to room-115.jpg (1024x576) */
+/* Exact 16:9 photo stage locked to room-115.jpg (1024x576) — desktop mode on all devices */
 .room-photo-stage {
   position: relative;
   flex-shrink: 0;
-  /* Desktop/laptop: full edge-to-edge room view */
   width: max(100vw, 177.7778vh);
   aspect-ratio: 16 / 9;
-}
-
-/* Mobile / portrait: full viewport height, zero black bars, scroll horizontally to see every detail! */
-@media (max-aspect-ratio: 1 / 1) {
-  .room-photo-stage {
-    height: 100vh;
-    height: 100dvh;
-    width: auto;
-    min-width: 177.7778vh;
-    min-width: 177.7778dvh;
-    aspect-ratio: 16 / 9;
-    transform: none;
-  }
 }
 
 .room-scroll-container {
@@ -344,17 +316,6 @@ input, textarea, [contenteditable] {
 }
 .room-scroll-container::-webkit-scrollbar {
   display: none;
-}
-
-/* Landscape-only prompt overlay on mobile portrait screens */
-.rotate-device-overlay {
-  display: none;
-}
-
-@media (max-width: 960px) and (orientation: portrait) {
-  .rotate-device-overlay {
-    display: flex;
-  }
 }
 
 /* Dedicated standalone print-only CV (hidden on screen, spotless multi-page white A4 on print) */
