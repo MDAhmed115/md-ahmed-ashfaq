@@ -1,0 +1,435 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Custom Portfolio Typography */
+@font-face {
+  font-family: "American Captain";
+  src: url("/fonts/american-captain/American Captain.otf") format("opentype"),
+       url("/fonts/american-captain/American Captain.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JMH Typewriter";
+  src: url("/fonts/jmh-typewriter/JMH Typewriter.otf") format("opentype"),
+       url("/fonts/jmh-typewriter/JMH Typewriter.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JMH Typewriter";
+  src: url("/fonts/jmh-typewriter/JMH Typewriter-Bold.otf") format("opentype"),
+       url("/fonts/jmh-typewriter/JMH Typewriter-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font-heading: "American Captain", "Space Grotesk", sans-serif;
+  --font-body: "JMH Typewriter", "JetBrains Mono", monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background-color: #06090d;
+    color: #e6edf3;
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overscroll-behavior: none;
+  }
+
+  h1, h2, h3, h4, button, [role="button"] {
+    font-family: var(--font-heading);
+    letter-spacing: 0.06em;
+  }
+}
+
+.font-heading {
+  font-family: var(--font-heading) !important;
+  letter-spacing: 0.06em;
+}
+
+.font-body {
+  font-family: var(--font-body) !important;
+}
+
+/* Custom cursor set from old portfolio — locked globally with !important so Tailwind utilities never revert to default */
+html, body, *, *::before, *::after {
+  cursor: image-set(url('/cursors/light/normal.png') 1x, url('/cursors/light/normal@2x.png') 2x) 16 16, auto !important;
+}
+a, a *, button, button *, [role="button"], [role="button"] *, summary, label, select, .cursor-pointer, .cursor-pointer * {
+  cursor: image-set(url('/cursors/light/link.png') 1x, url('/cursors/light/link@2x.png') 2x) 16 16, pointer !important;
+}
+.cursor-grab, .cursor-grab *, .cursor-grabbing, .cursor-grabbing *, .active\:cursor-grabbing:active, .active\:cursor-grabbing:active * {
+  cursor: image-set(url('/cursors/light/move.png') 1x, url('/cursors/light/move@2x.png') 2x) 16 16, move !important;
+}
+button:disabled, button:disabled *, [aria-disabled="true"], [aria-disabled="true"] * {
+  cursor: image-set(url('/cursors/light/unavailable.png') 1x, url('/cursors/light/unavailable@2x.png') 2x) 16 16, not-allowed !important;
+}
+input, textarea, [contenteditable] {
+  cursor: image-set(url('/cursors/light/text.png') 1x, url('/cursors/light/text@2x.png') 2x) 16 16, text !important;
+}
+
+/* Seamlessly blend the square dark background of the uploaded AA logo */
+.splash-logo-mask {
+  mask-image: radial-gradient(circle at 50% 50%, #000 58%, rgba(0, 0, 0, 0.85) 68%, transparent 82%);
+  -webkit-mask-image: radial-gradient(circle at 50% 50%, #000 58%, rgba(0, 0, 0, 0.85) 68%, transparent 82%);
+  filter: drop-shadow(0 8px 28px rgba(235, 118, 66, 0.28));
+}
+
+/* Deep painted dark-blue brick wall matching the reference photo */
+.brick-wall {
+  background-color: #0f1b24;
+  background-image:
+    /* Subtle mortar texture noise */
+    radial-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 0),
+    radial-gradient(rgba(0, 0, 0, 0.16) 1px, transparent 0),
+    /* Horizontal mortar joints */
+    repeating-linear-gradient(
+      0deg,
+      rgba(3, 6, 10, 0.92) 0px,
+      rgba(3, 6, 10, 0.92) 3px,
+      transparent 3px,
+      transparent 28px
+    ),
+    /* Staggered vertical mortar joints row A */
+    repeating-linear-gradient(
+      90deg,
+      rgba(4, 8, 12, 0.88) 0px,
+      rgba(4, 8, 12, 0.88) 3px,
+      transparent 3px,
+      transparent 84px
+    ),
+    /* Alternating subtle brick tone variation */
+    repeating-linear-gradient(
+      0deg,
+      rgba(38, 61, 78, 0.24) 0px,
+      rgba(22, 37, 48, 0.12) 25px,
+      rgba(3, 6, 10, 0.0) 28px,
+      rgba(14, 25, 34, 0.28) 28px,
+      rgba(28, 46, 60, 0.18) 53px,
+      rgba(3, 6, 10, 0.0) 56px
+    );
+  background-size:
+    16px 16px,
+    11px 11px,
+    100% 28px,
+    84px 56px,
+    100% 56px;
+  background-position:
+    0 0,
+    5px 6px,
+    0 0,
+    0 0,
+    0 0;
+}
+
+/* Second staggered vertical mortar layer */
+.brick-wall-stagger {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 28px,
+      rgba(16, 28, 38, 0.55) 28px,
+      rgba(16, 28, 38, 0.55) 56px
+    );
+  background-size: 100% 56px;
+}
+
+.brick-mortar-offset {
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(4, 8, 12, 0.85) 0px,
+      rgba(4, 8, 12, 0.85) 3px,
+      transparent 3px,
+      transparent 84px
+    );
+  background-size: 84px 56px;
+  background-position: 42px 28px;
+  -webkit-mask-image: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 28px,
+    #000 28px,
+    #000 56px
+  );
+  mask-image: repeating-linear-gradient(
+    0deg,
+    transparent 0px,
+    transparent 28px,
+    #000 28px,
+    #000 56px
+  );
+}
+
+/* Fine film grain overlay */
+.film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+/* Weathered steel door surface */
+.steel-door-surface {
+  background-color: #464f54;
+  background-image:
+    /* Overhead warm lamp sheen hitting top center of door */
+    radial-gradient(ellipse 92% 48% at 50% 4%, rgba(255, 224, 178, 0.34) 0%, rgba(164, 168, 162, 0.14) 38%, transparent 72%),
+    /* Vertical weathered darkening toward bottom */
+    linear-gradient(180deg, rgba(190, 188, 176, 0.22) 0%, rgba(92, 102, 106, 0.08) 38%, rgba(20, 26, 30, 0.52) 100%),
+    /* Subtle rust / patina mottling */
+    radial-gradient(circle at 22% 18%, rgba(118, 92, 66, 0.16) 0%, transparent 32%),
+    radial-gradient(circle at 76% 42%, rgba(105, 84, 58, 0.14) 0%, transparent 28%),
+    radial-gradient(circle at 38% 72%, rgba(44, 52, 58, 0.3) 0%, transparent 40%),
+    /* Fine vertical brushed metal streaks */
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(0, 0, 0, 0.02) 2px,
+      transparent 4px
+    );
+}
+
+/* Brushed steel frame */
+.steel-frame {
+  background-color: #363f44;
+  background-image:
+    radial-gradient(ellipse 100% 25% at 50% 0%, rgba(255, 222, 175, 0.38) 0%, rgba(130, 134, 130, 0.12) 48%, transparent 80%),
+    linear-gradient(180deg, #5d625e 0%, #3d464b 30%, #242b30 85%, #161b1f 100%);
+}
+
+/* Embossed gold plate gradient */
+.gold-plate {
+  background: linear-gradient(
+    145deg,
+    #f2d57e 0%,
+    #d4a947 26%,
+    #9e7625 56%,
+    #e5c366 78%,
+    #8c661c 100%
+  );
+  box-shadow:
+    inset 0 1px 1px rgba(255, 248, 210, 0.72),
+    inset 0 -2px 3px rgba(66, 44, 6, 0.65),
+    0 5px 12px rgba(0, 0, 0, 0.68),
+    0 1px 2px rgba(0, 0, 0, 0.85);
+}
+
+.gold-medallion {
+  background: radial-gradient(
+    circle at 38% 28%,
+    #f5dc8b 0%,
+    #cfa13f 34%,
+    #8a651e 68%,
+    #5f4311 100%
+  );
+  box-shadow:
+    inset 0 2px 4px rgba(255, 246, 204, 0.65),
+    inset 0 -4px 8px rgba(55, 36, 4, 0.72),
+    0 6px 14px rgba(0, 0, 0, 0.72);
+}
+
+/* Individual metallic rivet */
+.rivet {
+  width: 6px;
+  height: 6px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 30%, #98a0a3 0%, #4d5558 45%, #1c2225 100%);
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.88),
+    inset 0 0.5px 0.5px rgba(255, 244, 216, 0.45);
+}
+
+.rivet-sm {
+  width: 4px;
+  height: 4px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 30%, #fff0bc 0%, #b5882d 50%, #52390b 100%);
+  box-shadow: 0 1px 1px rgba(0, 0, 0, 0.7);
+}
+
+/* Subtle swaying animation for the hanging key */
+@keyframes keySway {
+  0%, 100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+
+.key-sway {
+  transform-origin: 50% 6%;
+  animation: keySway 3.6s ease-in-out infinite;
+}
+
+/* Subtle brass hint glow */
+@keyframes brassPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 4px rgba(246, 201, 90, 0.35)) drop-shadow(0 4px 6px rgba(0, 0, 0, 0.7));
+  }
+  50% {
+    filter: drop-shadow(0 0 12px rgba(255, 216, 112, 0.85)) drop-shadow(0 4px 8px rgba(0, 0, 0, 0.75));
+  }
+}
+
+.brass-pulse {
+  animation: brassPulse 2.1s ease-in-out infinite;
+}
+
+/* Exact 16:9 photo stage locked to door-ref.jpg (1024x576) */
+.door-photo-stage {
+  position: relative;
+  flex-shrink: 0;
+  /* Desktop/laptop: cover full viewport edge-to-edge */
+  width: max(100vw, 177.7778vh);
+  aspect-ratio: 16 / 9;
+}
+
+/* Portrait / mobile: full viewport height, ZERO black bars, scroll horizontally to see the entire wall! */
+@media (max-aspect-ratio: 1 / 1) {
+  .door-photo-stage {
+    height: 100vh;
+    height: 100dvh;
+    width: auto;
+    min-width: 177.7778vh;
+    min-width: 177.7778dvh;
+    aspect-ratio: 16 / 9;
+    transform: none;
+  }
+}
+
+/* Exact 16:9 photo stage locked to room-115.jpg (1024x576) */
+.room-photo-stage {
+  position: relative;
+  flex-shrink: 0;
+  /* Desktop/laptop: full edge-to-edge room view */
+  width: max(100vw, 177.7778vh);
+  aspect-ratio: 16 / 9;
+}
+
+/* Mobile / portrait: full viewport height, zero black bars, scroll horizontally to see every detail! */
+@media (max-aspect-ratio: 1 / 1) {
+  .room-photo-stage {
+    height: 100vh;
+    height: 100dvh;
+    width: auto;
+    min-width: 177.7778vh;
+    min-width: 177.7778dvh;
+    aspect-ratio: 16 / 9;
+    transform: none;
+  }
+}
+
+.room-scroll-container {
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+.room-scroll-container::-webkit-scrollbar {
+  display: none;
+}
+
+/* Landscape-only prompt overlay on mobile portrait screens */
+.rotate-device-overlay {
+  display: none;
+}
+
+@media (max-width: 960px) and (orientation: portrait) {
+  .rotate-device-overlay {
+    display: flex;
+  }
+}
+
+/* Dedicated standalone print-only CV (hidden on screen, spotless multi-page white A4 on print) */
+.cv-print-only {
+  display: none;
+}
+
+/* Clean A4 PDF print output — margin: 0 suppresses browser headers/footers while table spacers pad every page */
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    cursor: auto !important;
+  }
+  html,
+  body,
+  #root,
+  main,
+  .print-flow-root {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #0a0a0b !important;
+    transform: none !important;
+    inset: auto !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .cv-print-only {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: #ffffff !important;
+    color: #0a0a0b !important;
+    box-sizing: border-box !important;
+  }
+  .cv-print-table {
+    width: 100%;
+    border-collapse: collapse;
+    border: 0;
+  }
+  .cv-print-table thead {
+    display: table-header-group;
+  }
+  .cv-print-table tfoot {
+    display: table-footer-group;
+  }
+  .cv-print-table td {
+    padding: 0;
+    border: 0;
+  }
+  .cv-print-only .cv-item {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .cv-print-only h2 {
+    break-after: avoid;
+    page-break-after: avoid;
+  }
+  .cv-print-only a {
+    color: #0a0a0b !important;
+    text-decoration: none !important;
+  }
+}
