@@ -7,6 +7,7 @@ import FolderArt from "./FolderArt";
 import WorkFolderModal from "./WorkFolderModal";
 import ExperienceFolderModal from "./ExperienceFolderModal";
 import CVFolderModal from "./CVFolderModal";
+import MobileRoomView from "./MobileRoomView";
 
 const { profile } = portfolioData;
 
@@ -24,13 +25,13 @@ const PINNED_CONTACTS = [
     description: "Source code, C++/Qt desktop apps, x86 assembly & automation tools.",
     url: profile.github,
     external: true,
-    left: 30.1,
-    top: 22.6,
-    width: 7.6,
-    height: 14.8,
+    left: 31.6,
+    top: 20.0,
+    width: 5.4,
+    height: 10.6,
     pinX: 50,
-    pinY: 3,
-    baseRotate: 4,
+    pinY: 4,
+    baseRotate: 2,
     side: "right",
   },
   {
@@ -40,10 +41,10 @@ const PINNED_CONTACTS = [
     description: "Education, experience, certifications & professional profile.",
     url: profile.linkedin,
     external: true,
-    left: 27.7,
-    top: 41.0,
-    width: 8.0,
-    height: 14.0,
+    left: 25.4,
+    top: 33.4,
+    width: 5.6,
+    height: 10.6,
     pinX: 48,
     pinY: 4,
     baseRotate: -2,
@@ -56,10 +57,10 @@ const PINNED_CONTACTS = [
     description: "Direct chat for quick questions, collaborations, or freelance work.",
     url: profile.whatsapp,
     external: true,
-    left: 31.0,
-    top: 58.4,
-    width: 7.5,
-    height: 14.2,
+    left: 26.2,
+    top: 48.8,
+    width: 5.4,
+    height: 10.6,
     pinX: 50,
     pinY: 4,
     baseRotate: -1,
@@ -72,13 +73,13 @@ const PINNED_CONTACTS = [
     description: "Behind-the-scenes snapshots, design edits & personal updates.",
     url: profile.instagram,
     external: true,
-    left: 63.8,
-    top: 22.4,
-    width: 7.6,
-    height: 14.8,
+    left: 63.2,
+    top: 19.6,
+    width: 5.4,
+    height: 10.6,
     pinX: 50,
-    pinY: 3,
-    baseRotate: -5,
+    pinY: 4,
+    baseRotate: -4,
     side: "left",
   },
   {
@@ -88,13 +89,13 @@ const PINNED_CONTACTS = [
     description: "Add or message me on Discord for tech talk & gaming.",
     url: profile.discord,
     external: true,
-    left: 67.2,
-    top: 39.7,
-    width: 7.7,
-    height: 14.8,
+    left: 69.2,
+    top: 33.6,
+    width: 5.6,
+    height: 10.6,
     pinX: 50,
     pinY: 4,
-    baseRotate: 3,
+    baseRotate: 2,
     side: "left",
   },
   {
@@ -104,20 +105,20 @@ const PINNED_CONTACTS = [
     description: "Send an email for inquiries, roles, or project discussions.",
     url: `mailto:${profile.email}`,
     external: false,
-    left: 63.5,
-    top: 57.5,
-    width: 7.8,
-    height: 14.6,
+    left: 68.6,
+    top: 49.0,
+    width: 5.6,
+    height: 10.8,
     pinX: 50,
     pinY: 4,
-    baseRotate: -2,
+    baseRotate: -1,
     side: "left",
   },
 ];
 
 /**
- * Desk folders aligned to public/assets/room-115.jpg (1024 x 576).
- * Hovering lifts each folder straight up off the table (NO zoom!) and rotates gently with the cursor.
+ * Standing desk folders aligned to the new public/assets/room-115.jpg (1024 x 576).
+ * Generous hitboxes around each standing folder & wooden stand for easy clicking.
  */
 const DESK_FOLDERS = [
   {
@@ -125,35 +126,95 @@ const DESK_FOLDERS = [
     label: "WORK",
     subtitle: "6 Featured Projects",
     description: "Desktop apps, AI chat tools, n8n workflows, Qt scheduler & x86 assembly games.",
-    left: 35.8,
-    top: 78.2,
-    width: 10.6,
-    height: 10.4,
-    clipPath: "polygon(0% 18%, 78% 0%, 100% 70%, 24% 100%)",
+    left: 34.0,
+    top: 53.0,
+    width: 7.4,
+    height: 14.2,
   },
   {
     id: "experience",
     label: "EXPERIENCE",
     subtitle: "Roles & Coursework",
     description: "FAST-NUCES BSCS, QuickBooks automation engineering & team software projects.",
-    left: 44.3,
-    top: 78.0,
-    width: 11.4,
-    height: 11.0,
-    clipPath: "polygon(24% 0%, 100% 14%, 82% 100%, 0% 82%)",
+    left: 46.2,
+    top: 53.0,
+    width: 7.2,
+    height: 14.2,
   },
   {
     id: "cv",
     label: "CV",
     subtitle: "Curriculum Vitae",
     description: "Complete education history, technical skills, activities & certifications.",
-    left: 55.0,
-    top: 79.2,
-    width: 11.4,
-    height: 10.2,
-    clipPath: "polygon(22% 0%, 100% 16%, 78% 100%, 0% 82%)",
+    left: 58.6,
+    top: 52.8,
+    width: 7.4,
+    height: 14.2,
   },
 ];
+
+/**
+ * Village-game style bobbing pointer arrow + optional timed name pill
+ * floating above every clickable object in Room 115.
+ */
+function ObjectMarker({ label, showName, isHovered, isAnyHovered, delay = 0 }) {
+  // Hide marker on the currently hovered object so the lifted card/tooltip stays crisp
+  if (isHovered) return null;
+
+  return (
+    <div className="pointer-events-none absolute -top-3 left-1/2 z-30 flex -translate-x-1/2 -translate-y-full flex-col items-center">
+      {/* Timed floating name label — shows on room enter / folder close / click, hides on hover or timeout */}
+      <AnimatePresence>
+        {showName && !isAnyHovered && (
+          <motion.span
+            initial={{ opacity: 0, y: 6, scale: 0.9 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            exit={{ opacity: 0, y: -4, scale: 0.92 }}
+            transition={{ duration: 0.28, ease: "easeOut" }}
+            className="mb-1 whitespace-nowrap rounded-md border border-amber-300/75 bg-[#050608]/95 px-2.5 py-0.5 text-xs sm:text-[13px] leading-tight tracking-[0.12em] text-amber-200 uppercase shadow-[0_6px_18px_rgba(0,0,0,0.9),0_0_12px_rgba(252,211,77,0.28)]"
+            style={{ fontFamily: "var(--font-heading)" }}
+          >
+            {label}
+          </motion.span>
+        )}
+      </AnimatePresence>
+
+      {/* Bobbing golden pointer arrow — always stays visible! */}
+      <motion.div
+        animate={{ y: [0, -7, 0] }}
+        transition={{
+          duration: 1.45,
+          repeat: Infinity,
+          ease: "easeInOut",
+          delay,
+        }}
+        className="flex flex-col items-center drop-shadow-[0_3px_8px_rgba(0,0,0,0.95)]"
+      >
+        <svg
+          width="20"
+          height="18"
+          viewBox="0 0 20 18"
+          fill="none"
+          aria-hidden="true"
+          className="drop-shadow-[0_0_8px_rgba(252,211,77,0.85)]"
+        >
+          <path
+            d="M10 16.5L1.8 4.2C1.2 3.3 1.85 2 2.95 2H17.05C18.15 2 18.8 3.3 18.2 4.2L10 16.5Z"
+            fill="#fcd34d"
+            stroke="#0b0906"
+            strokeWidth="1.8"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M10 11.5L5.8 4.6H14.2L10 11.5Z"
+            fill="#fff4c4"
+            opacity="0.7"
+          />
+        </svg>
+      </motion.div>
+    </div>
+  );
+}
 
 /** High-contrast, large, mobile-readable game-style dossier tooltip */
 function ItemTooltip({ label, handle, description, hasLink, actionHint, side = "right" }) {
@@ -240,7 +301,16 @@ function ItemTooltip({ label, handle, description, hasLink, actionHint, side = "
 }
 
 /** Detached pinned card: pin stays on the wall while the clean Polaroid lifts ABOVE lamp & everything! */
-function PinnedCard({ pin, isActive, onEnter, onLeave }) {
+function PinnedCard({
+  pin,
+  index,
+  isActive,
+  showNames,
+  isAnyHovered,
+  onEnter,
+  onLeave,
+  onInteract,
+}) {
   const [cursorOffset, setCursorOffset] = useState({ x: 0, y: 0, rx: 0, ry: 0 });
 
   const handleMouseMove = (e) => {
@@ -275,6 +345,15 @@ function PinnedCard({ pin, isActive, onEnter, onLeave }) {
         perspective: "650px",
       }}
     >
+      {/* Bobbing game marker + timed name label */}
+      <ObjectMarker
+        label={pin.label}
+        showName={showNames}
+        isHovered={isActive}
+        isAnyHovered={isAnyHovered}
+        delay={index * 0.14}
+      />
+
       {/* Wall cavity + persistent red thumbpin staying right on the board while detached */}
       <AnimatePresence>
         {isActive && (
@@ -305,6 +384,7 @@ function PinnedCard({ pin, isActive, onEnter, onLeave }) {
         href={pin.url}
         target={pin.external ? "_blank" : undefined}
         rel={pin.external ? "noopener noreferrer" : undefined}
+        onClick={onInteract}
         onFocus={onEnter}
         onBlur={handleLeave}
         aria-label={`${pin.label}: ${pin.handle}`}
@@ -382,7 +462,16 @@ function PinnedCard({ pin, isActive, onEnter, onLeave }) {
 }
 
 /** Interactive desk folder: standalone portrait book-style folder lifted above the table */
-function DeskFolder({ folder, isActive, onEnter, onLeave, onClick }) {
+function DeskFolder({
+  folder,
+  index,
+  isActive,
+  showNames,
+  isAnyHovered,
+  onEnter,
+  onLeave,
+  onClick,
+}) {
   const [tilt, setTilt] = useState({ rx: 0, ry: 0, rz: 0 });
   const isClickable = Boolean(onClick);
 
@@ -433,6 +522,15 @@ function DeskFolder({ folder, isActive, onEnter, onLeave, onClick }) {
         perspective: "700px",
       }}
     >
+      {/* Bobbing game marker + timed name label */}
+      <ObjectMarker
+        label={folder.label}
+        showName={showNames}
+        isHovered={isActive}
+        isAnyHovered={isAnyHovered}
+        delay={0.35 + index * 0.16}
+      />
+
       {/* Subtle dark shadow left on the wooden table underneath */}
       <AnimatePresence>
         {isActive && (
@@ -446,30 +544,30 @@ function DeskFolder({ folder, isActive, onEnter, onLeave, onClick }) {
         )}
       </AnimatePresence>
 
-      {/* Standalone PORTRAIT book-style folder lifted cleanly above the table (NO zoom!) */}
+      {/* Standalone upright folder lifted smoothly up off its wooden stand (NO zoom!) */}
       <AnimatePresence>
         {isActive && (
           <motion.div
-            className="pointer-events-none absolute left-1/2 bottom-[28%] z-20"
+            className="pointer-events-none absolute left-1/2 bottom-[6%] z-20"
             style={{
-              width: "112%",
+              width: "100%",
               aspectRatio: "3 / 4",
-              marginLeft: "-56%",
+              marginLeft: "-50%",
               transformOrigin: "center bottom",
               transformStyle: "preserve-3d",
             }}
-            initial={{ opacity: 0, y: 28, rotateX: 54, rotateY: 0, rotateZ: 0 }}
+            initial={{ opacity: 0, y: 8, rotateX: 0, rotateY: 0, rotateZ: 0 }}
             animate={{
               opacity: 1,
-              y: -38,
+              y: -30,
               rotateX: tilt.rx,
               rotateY: tilt.ry,
               rotateZ: tilt.rz,
             }}
-            exit={{ opacity: 0, y: 28, rotateX: 54, rotateY: 0, rotateZ: 0 }}
+            exit={{ opacity: 0, y: 8, rotateX: 0, rotateY: 0, rotateZ: 0 }}
             transition={{
-              opacity: { duration: 0.16 },
-              y: { type: "spring", stiffness: 250, damping: 22 },
+              opacity: { duration: 0.14 },
+              y: { type: "spring", stiffness: 260, damping: 22 },
               rotateX: { type: "spring", stiffness: 220, damping: 20 },
               rotateY: { type: "spring", stiffness: 220, damping: 20 },
               rotateZ: { type: "spring", stiffness: 220, damping: 20 },
@@ -480,10 +578,10 @@ function DeskFolder({ folder, isActive, onEnter, onLeave, onClick }) {
         )}
       </AnimatePresence>
 
-      {/* Large readable tooltip popping cleanly ABOVE the lifted portrait folder */}
+      {/* Large readable tooltip popping cleanly ABOVE the lifted standing folder */}
       <AnimatePresence>
         {isActive && (
-          <div className="pointer-events-none absolute inset-x-0 -top-[270%] z-30 flex justify-center">
+          <div className="pointer-events-none absolute inset-x-0 -top-[165%] z-30 flex justify-center">
             <ItemTooltip
               label={folder.label}
               handle={folder.subtitle}
@@ -502,10 +600,49 @@ function DeskFolder({ folder, isActive, onEnter, onLeave, onClick }) {
 export default function RoomInterior({ onBackToDoor }) {
   const [hoveredId, setHoveredId] = useState(null);
   const [activeFolder, setActiveFolder] = useState(null); // null | "work" | "experience" | "cv"
+  const [showNames, setShowNames] = useState(false);
+  const [forceBoardOnMobile, setForceBoardOnMobile] = useState(false);
   const [portraitOffset, setPortraitOffset] = useState({ x: 0, y: 0, rx: 0, ry: 0 });
   const scrollRef = useRef(null);
   const touchHoldTimer = useRef(null);
   const touchHoldActive = useRef(false);
+  const namesTimerRef = useRef(null);
+
+  // Show interactive object names alongside bobbing markers for 4.5s, then fade names away
+  const triggerShowNames = (delayMs = 0) => {
+    clearTimeout(namesTimerRef.current);
+    const start = () => {
+      setShowNames(true);
+      namesTimerRef.current = setTimeout(() => {
+        setShowNames(false);
+      }, 4500);
+    };
+    if (delayMs > 0) {
+      namesTimerRef.current = setTimeout(start, delayMs);
+    } else {
+      start();
+    }
+  };
+
+  // Trigger names right after entering the room (iris reveal completes)
+  useEffect(() => {
+    triggerShowNames(700);
+    return () => clearTimeout(namesTimerRef.current);
+  }, []);
+
+  // Immediately hide floating names as soon as the user hovers any interactive object
+  const handleHoverEnter = (id) => {
+    setHoveredId(id);
+    if (showNames) {
+      clearTimeout(namesTimerRef.current);
+      setShowNames(false);
+    }
+  };
+
+  const handleCloseFolder = () => {
+    setActiveFolder(null);
+    triggerShowNames(180);
+  };
 
   // Preload exact no-folder room images so swapping on hover is instant with zero flicker
   useEffect(() => {
@@ -589,14 +726,30 @@ export default function RoomInterior({ onBackToDoor }) {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
     >
-      {/* Seamless revealing iris into Room 115 (horizontally scrollable on mobile, zero black bars!) */}
+      {/* Mobile-first crisp readable view (< 1024px) unless user switches to full board */}
+      {!forceBoardOnMobile && (
+        <div className="no-print h-full w-full lg:hidden">
+          <MobileRoomView
+            onBackToDoor={onBackToDoor}
+            onOpenFolder={(id) => setActiveFolder(id)}
+            onSwitchToBoard={() => {
+              setForceBoardOnMobile(true);
+              triggerShowNames(250);
+            }}
+          />
+        </div>
+      )}
+
+      {/* Seamless revealing iris into Room 115 interactive board (desktop always, mobile optional) */}
       <motion.div
         ref={scrollRef}
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
         onTouchCancel={handleTouchEnd}
-        className="no-print room-scroll-container flex h-full w-full items-center justify-start lg:justify-center lg:overflow-hidden"
+        className={`no-print room-scroll-container h-full w-full items-center justify-start lg:flex lg:justify-center lg:overflow-hidden ${
+          forceBoardOnMobile ? "flex" : "hidden"
+        }`}
         initial={{
           clipPath: "circle(6% at 50% 48%)",
           scale: 1.14,
@@ -660,7 +813,7 @@ export default function RoomInterior({ onBackToDoor }) {
           {/* Center portrait subtle lift & readable bio card */}
           <div
             data-hover-id="portrait"
-            onMouseEnter={() => setHoveredId("portrait")}
+            onMouseEnter={() => handleHoverEnter("portrait")}
             onMouseMove={handlePortraitMove}
             onMouseLeave={() => {
               setHoveredId(null);
@@ -668,10 +821,10 @@ export default function RoomInterior({ onBackToDoor }) {
             }}
             className={`absolute ${hoveredId === "portrait" ? "z-30" : "z-10"}`}
             style={{
-              left: "40.6%",
-              top: "29.2%",
-              width: "19.0%",
-              height: "38.6%",
+              left: "43.2%",
+              top: "26.6%",
+              width: "13.6%",
+              height: "27.6%",
               perspective: "800px",
             }}
           >
@@ -705,10 +858,10 @@ export default function RoomInterior({ onBackToDoor }) {
                   hoveredId === "portrait" ? "opacity-100" : "opacity-0"
                 }`}
                 style={{
-                  width: `${(100 / 19.0) * 100}%`,
-                  height: `${(100 / 38.6) * 100}%`,
-                  left: `${(-40.6 / 19.0) * 100}%`,
-                  top: `${(-29.2 / 38.6) * 100}%`,
+                  width: `${(100 / 13.6) * 100}%`,
+                  height: `${(100 / 27.6) * 100}%`,
+                  left: `${(-43.2 / 13.6) * 100}%`,
+                  top: `${(-26.6 / 27.6) * 100}%`,
                 }}
               />
             </motion.div>
@@ -727,26 +880,35 @@ export default function RoomInterior({ onBackToDoor }) {
           </div>
 
           {/* 6 Interactive Detached Pinned Contact Pictures */}
-          {PINNED_CONTACTS.map((pin) => (
+          {PINNED_CONTACTS.map((pin, idx) => (
             <PinnedCard
               key={pin.id}
               pin={pin}
+              index={idx}
               isActive={hoveredId === pin.id}
-              onEnter={() => setHoveredId(pin.id)}
+              showNames={showNames}
+              isAnyHovered={hoveredId !== null}
+              onEnter={() => handleHoverEnter(pin.id)}
               onLeave={() => setHoveredId(null)}
+              onInteract={() => triggerShowNames(150)}
             />
           ))}
 
           {/* 3 Interactive Desk Folders — WORK, EXPERIENCE & CV are all clickable! */}
-          {DESK_FOLDERS.map((folder) => (
+          {DESK_FOLDERS.map((folder, idx) => (
             <DeskFolder
               key={folder.id}
               folder={folder}
+              index={idx}
               isActive={hoveredId === folder.id}
-              onEnter={() => setHoveredId(folder.id)}
+              showNames={showNames}
+              isAnyHovered={hoveredId !== null}
+              onEnter={() => handleHoverEnter(folder.id)}
               onLeave={() => setHoveredId(null)}
               onClick={() => {
                 setHoveredId(null);
+                clearTimeout(namesTimerRef.current);
+                setShowNames(false);
                 setActiveFolder(folder.id);
               }}
             />
@@ -763,29 +925,42 @@ export default function RoomInterior({ onBackToDoor }) {
         }}
       />
 
-      {/* Back to Door control */}
+      {/* Back to Door control (desktop + optional mobile board mode) */}
       <motion.button
         type="button"
         onClick={onBackToDoor}
         initial={{ opacity: 0, y: -8 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.75, duration: 0.4 }}
-        className="no-print font-heading fixed top-4 left-4 z-40 flex items-center gap-2 rounded-full border border-white/20 bg-black/70 px-5 py-2.5 text-sm sm:text-base tracking-[0.12em] text-amber-100 uppercase backdrop-blur-md transition hover:border-amber-300/60 hover:bg-black/90 hover:text-amber-200"
+        className={`no-print font-heading fixed top-4 left-4 z-40 items-center gap-2 rounded-full border border-white/20 bg-black/70 px-5 py-2.5 text-sm sm:text-base tracking-[0.12em] text-amber-100 uppercase backdrop-blur-md transition hover:border-amber-300/60 hover:bg-black/90 hover:text-amber-200 lg:flex ${
+          forceBoardOnMobile ? "flex" : "hidden"
+        }`}
       >
         <DoorClosed className="h-4 w-4" />
         <span>Back to Door</span>
       </motion.button>
 
-      {/* Open Desk Folder Modals */}
+      {/* Mobile button to switch back to readable cards view from the full room board */}
+      {forceBoardOnMobile && (
+        <button
+          type="button"
+          onClick={() => setForceBoardOnMobile(false)}
+          className="no-print font-heading fixed top-4 right-4 z-40 flex items-center gap-1.5 rounded-full border border-amber-300/45 bg-black/80 px-4 py-2 text-xs tracking-[0.1em] text-amber-200 uppercase backdrop-blur-md lg:hidden"
+        >
+          <span>Card View</span>
+        </button>
+      )}
+
+      {/* Open Desk Folder Modals — closing any folder re-shows names + markers! */}
       <AnimatePresence>
         {activeFolder === "work" && (
-          <WorkFolderModal onClose={() => setActiveFolder(null)} />
+          <WorkFolderModal onClose={handleCloseFolder} />
         )}
         {activeFolder === "experience" && (
-          <ExperienceFolderModal onClose={() => setActiveFolder(null)} />
+          <ExperienceFolderModal onClose={handleCloseFolder} />
         )}
         {activeFolder === "cv" && (
-          <CVFolderModal onClose={() => setActiveFolder(null)} />
+          <CVFolderModal onClose={handleCloseFolder} />
         )}
       </AnimatePresence>
     </motion.div>

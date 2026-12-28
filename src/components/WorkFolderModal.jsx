@@ -341,8 +341,14 @@ export default function WorkFolderModal({ onClose }) {
       if (target < 0 || target > LAST_PAGE || target === page) return;
       const dir = target > page ? 1 : -1;
 
-      // Covers jump cleanly without split-spread leaf mismatch
-      if (page === 0 || target === 0 || page === LAST_PAGE || target === LAST_PAGE) {
+      // On covers or narrow single-page mobile screens, turn cleanly immediately
+      if (
+        page === 0 ||
+        target === 0 ||
+        page === LAST_PAGE ||
+        target === LAST_PAGE ||
+        window.innerWidth < 640
+      ) {
         playPaperRustle(false);
         setPage(target);
         return;
@@ -473,13 +479,13 @@ export default function WorkFolderModal({ onClose }) {
 
       {/* Main Layout: Physical Book Held in Hand (LEFT) + Separate Dark Display Pane (RIGHT) */}
       <div className="mx-auto flex min-h-0 w-full max-w-[1380px] flex-1 flex-col items-center gap-5 overflow-y-auto lg:flex-row lg:items-stretch lg:justify-center lg:gap-7 lg:overflow-hidden">
-        {/* 1. NATURAL OPEN BOOK FOLDER (scrollable horizontally on narrow phones so BOTH pages stay spacious!) */}
+        {/* 1. NATURAL OPEN BOOK FOLDER (crisp single page on phones, full 2-page 3D book on sm+) */}
         <div
-          className="room-scroll-container relative flex w-full flex-shrink-0 items-center justify-start lg:h-full lg:w-[60%] lg:justify-center lg:overflow-hidden"
+          className="relative flex w-full flex-shrink-0 items-center justify-center lg:h-full lg:w-[60%]"
           style={{ perspective: "1800px" }}
         >
           <motion.div
-            className="relative flex h-[480px] w-full min-w-[640px] max-w-[780px] sm:h-[560px] sm:min-w-0 lg:h-[94%]"
+            className="relative flex h-[540px] w-full max-w-[780px] sm:h-[560px] lg:h-[94%]"
             initial={{ scale: 0.9, rotateX: 8, y: 26, opacity: 0 }}
             animate={{ scale: 1, rotateX: 0, rotateZ: -0.5, y: 0, opacity: 1 }}
             exit={{ scale: 0.92, y: 20, opacity: 0 }}
@@ -576,9 +582,9 @@ export default function WorkFolderModal({ onClose }) {
                 className="relative flex h-full w-full touch-pan-y overflow-hidden rounded-lg border-[3px] border-[#6e522d] bg-[#9c7645] p-1 sm:p-2 shadow-[0_28px_72px_rgba(0,0,0,0.9)]"
                 style={{ perspective: "1800px" }}
               >
-                {/* Stationary Left Underlay Page (visible on mobile & desktop!) */}
+                {/* Stationary Left Underlay Page (two-page book on sm+, single crisp readable page on phones) */}
                 <div
-                  className="relative h-full w-1/2 overflow-y-auto overflow-x-hidden rounded-l-md border-r border-[#8d795b]"
+                  className="relative hidden h-full w-1/2 overflow-y-auto overflow-x-hidden rounded-l-md border-r border-[#8d795b] sm:block"
                   style={{
                     background:
                       leftUnderlayPage === 1
@@ -590,9 +596,9 @@ export default function WorkFolderModal({ onClose }) {
                   <WorkLeftSheet pageNum={leftUnderlayPage} onJump={triggerFlipTo} />
                 </div>
 
-                {/* Stationary Right Underlay Page */}
+                {/* Stationary Right Underlay Page (full width on phones, right page on sm+) */}
                 <div
-                  className="relative h-full w-1/2 overflow-hidden rounded-r-md"
+                  className="relative h-full w-full overflow-hidden rounded-md sm:w-1/2 sm:rounded-l-none sm:rounded-r-md"
                   style={{
                     background:
                       "linear-gradient(270deg, #ede3cf 0%, #f5efe0 86%, #dfd2b8 100%)",
@@ -604,18 +610,18 @@ export default function WorkFolderModal({ onClose }) {
 
                 {/* Center Spine Shadow */}
                 <div
-                  className="pointer-events-none absolute inset-y-0 left-1/2 z-30 w-[14px] -translate-x-1/2 sm:w-[18px]"
+                  className="pointer-events-none absolute inset-y-0 left-1/2 z-30 hidden w-[18px] -translate-x-1/2 sm:block"
                   style={{
                     background:
                       "linear-gradient(90deg, transparent 0%, rgba(35,22,8,0.22) 42%, rgba(20,12,4,0.42) 50%, rgba(35,22,8,0.22) 58%, transparent 100%)",
                   }}
                 />
 
-                {/* TRUE PRE-RENDERED TWO-SIDED 3D TURNING PAGE (works on mobile & desktop!) */}
+                {/* TRUE PRE-RENDERED TWO-SIDED 3D TURNING PAGE (on sm+ two-page spread) */}
                 {flipState && (
                   <motion.div
                     key={flipState.key}
-                    className="pointer-events-none absolute inset-y-1 right-1 z-40 w-[calc(50%-4px)] sm:inset-y-1.5 sm:right-1.5 sm:w-[calc(50%-8px)]"
+                    className="pointer-events-none absolute inset-y-1.5 right-1.5 z-40 hidden w-[calc(50%-8px)] sm:block"
                     style={{
                       transformOrigin: "left center",
                       transformStyle: "preserve-3d",

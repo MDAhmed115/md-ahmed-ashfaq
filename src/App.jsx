@@ -3,7 +3,6 @@ import { AnimatePresence } from "framer-motion";
 import SplashScreen from "./components/SplashScreen";
 import DoorScene from "./components/DoorScene";
 import RoomInterior from "./components/RoomInterior";
-import DesktopModeGate from "./components/DesktopModeGate";
 import { playClickSound } from "./utils/sound";
 
 export default function App() {
@@ -54,9 +53,6 @@ export default function App() {
           />
         )}
       </AnimatePresence>
-
-      {/* Ask mobile users to enable Desktop mode if disabled or ignored */}
-      <DesktopModeGate />
     </main>
   );
 }

@@ -67,21 +67,21 @@
   font-family: var(--font-body) !important;
 }
 
-/* Custom cursor set from old portfolio — locked globally with !important so Tailwind utilities never revert to default */
+/* Custom cursor set from old portfolio — direct 32x32 PNG URLs with !important for universal browser compatibility */
 html, body, *, *::before, *::after {
-  cursor: image-set(url('/cursors/light/normal.png') 1x, url('/cursors/light/normal@2x.png') 2x) 16 16, auto !important;
+  cursor: url('/cursors/light/normal.png') 16 16, auto !important;
 }
 a, a *, button, button *, [role="button"], [role="button"] *, summary, label, select, .cursor-pointer, .cursor-pointer * {
-  cursor: image-set(url('/cursors/light/link.png') 1x, url('/cursors/light/link@2x.png') 2x) 16 16, pointer !important;
+  cursor: url('/cursors/light/link.png') 16 16, pointer !important;
 }
 .cursor-grab, .cursor-grab *, .cursor-grabbing, .cursor-grabbing *, .active\:cursor-grabbing:active, .active\:cursor-grabbing:active * {
-  cursor: image-set(url('/cursors/light/move.png') 1x, url('/cursors/light/move@2x.png') 2x) 16 16, move !important;
+  cursor: url('/cursors/light/move.png') 16 16, move !important;
 }
 button:disabled, button:disabled *, [aria-disabled="true"], [aria-disabled="true"] * {
-  cursor: image-set(url('/cursors/light/unavailable.png') 1x, url('/cursors/light/unavailable@2x.png') 2x) 16 16, not-allowed !important;
+  cursor: url('/cursors/light/unavailable.png') 16 16, not-allowed !important;
 }
 input, textarea, [contenteditable] {
-  cursor: image-set(url('/cursors/light/text.png') 1x, url('/cursors/light/text@2x.png') 2x) 16 16, text !important;
+  cursor: url('/cursors/light/text.png') 16 16, text !important;
 }
 
 /* Seamlessly blend the square dark background of the uploaded AA logo */
@@ -292,7 +292,7 @@ input, textarea, [contenteditable] {
   animation: brassPulse 2.1s ease-in-out infinite;
 }
 
-/* Exact 16:9 photo stage locked to door-ref.jpg (1024x576) — desktop mode on all devices */
+/* Exact 16:9 photo stage locked to door-ref.jpg (1024x576) */
 .door-photo-stage {
   position: relative;
   flex-shrink: 0;
@@ -300,12 +300,35 @@ input, textarea, [contenteditable] {
   aspect-ratio: 16 / 9;
 }
 
-/* Exact 16:9 photo stage locked to room-115.jpg (1024x576) — desktop mode on all devices */
+/* On portrait mobile screens, keep door full-height & horizontally scrollable (zero black bars!) */
+@media (max-aspect-ratio: 1 / 1) {
+  .door-photo-stage {
+    height: 100vh;
+    height: 100dvh;
+    width: auto;
+    min-width: 177.7778vh;
+    min-width: 177.7778dvh;
+    aspect-ratio: 16 / 9;
+  }
+}
+
+/* Exact 16:9 photo stage locked to room-115.jpg (1024x576) */
 .room-photo-stage {
   position: relative;
   flex-shrink: 0;
   width: max(100vw, 177.7778vh);
   aspect-ratio: 16 / 9;
+}
+
+@media (max-aspect-ratio: 1 / 1) {
+  .room-photo-stage {
+    height: 100vh;
+    height: 100dvh;
+    width: auto;
+    min-width: 177.7778vh;
+    min-width: 177.7778dvh;
+    aspect-ratio: 16 / 9;
+  }
 }
 
 .room-scroll-container {

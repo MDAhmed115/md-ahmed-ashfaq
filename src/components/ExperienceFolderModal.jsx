@@ -291,7 +291,14 @@ export default function ExperienceFolderModal({ onClose }) {
       if (target < 0 || target > LAST_PAGE || target === page) return;
       const dir = target > page ? 1 : -1;
 
-      if (page === 0 || target === 0 || page === LAST_PAGE || target === LAST_PAGE) {
+      // On covers or narrow single-page mobile screens, turn cleanly immediately
+      if (
+        page === 0 ||
+        target === 0 ||
+        page === LAST_PAGE ||
+        target === LAST_PAGE ||
+        window.innerWidth < 640
+      ) {
         playPaperRustle(false);
         setPage(target);
         return;
@@ -420,13 +427,13 @@ export default function ExperienceFolderModal({ onClose }) {
         </div>
       </div>
 
-      {/* Centered Book Folder (horizontally scrollable on narrow phones so BOTH pages stay spacious!) */}
+      {/* Centered Book Folder (crisp single page on phones, full 2-page 3D book on sm+) */}
       <div
-        className="room-scroll-container mx-auto flex min-h-0 w-full max-w-[920px] flex-1 items-center justify-start sm:justify-center"
+        className="mx-auto flex min-h-0 w-full max-w-[920px] flex-1 items-center justify-center"
         style={{ perspective: "1800px" }}
       >
         <motion.div
-          className="relative flex h-[480px] w-full min-w-[640px] sm:h-[580px] sm:min-w-0 lg:h-[92%]"
+          className="relative flex h-[540px] w-full sm:h-[580px] lg:h-[92%]"
           initial={{ scale: 0.9, rotateX: 8, y: 26, opacity: 0 }}
           animate={{ scale: 1, rotateX: 0, rotateZ: 0.4, y: 0, opacity: 1 }}
           exit={{ scale: 0.92, y: 20, opacity: 0 }}
@@ -523,9 +530,9 @@ export default function ExperienceFolderModal({ onClose }) {
               className="relative flex h-full w-full touch-pan-y overflow-hidden rounded-lg border-[3px] border-[#6e522d] bg-[#9c7645] p-1 sm:p-2 shadow-[0_28px_72px_rgba(0,0,0,0.92)]"
               style={{ perspective: "1800px" }}
             >
-              {/* Stationary Left Underlay (visible on mobile & desktop!) */}
+              {/* Stationary Left Underlay (two-page book on sm+, single crisp readable page on phones) */}
               <div
-                className="relative h-full w-1/2 overflow-y-auto overflow-x-hidden rounded-l-md border-r border-[#8d795b]"
+                className="relative hidden h-full w-1/2 overflow-y-auto overflow-x-hidden rounded-l-md border-r border-[#8d795b] sm:block"
                 style={{
                   background:
                     leftUnderlayPage === 1
@@ -537,9 +544,9 @@ export default function ExperienceFolderModal({ onClose }) {
                 <ExpLeftSheet pageNum={leftUnderlayPage} onJump={triggerFlipTo} />
               </div>
 
-              {/* Stationary Right Underlay */}
+              {/* Stationary Right Underlay (full width on phones, right page on sm+) */}
               <div
-                className="relative h-full w-1/2 overflow-hidden rounded-r-md"
+                className="relative h-full w-full overflow-hidden rounded-md sm:w-1/2 sm:rounded-l-none sm:rounded-r-md"
                 style={{
                   background:
                     "linear-gradient(270deg, #ede3cf 0%, #f5efe0 86%, #dfd2b8 100%)",
@@ -551,18 +558,18 @@ export default function ExperienceFolderModal({ onClose }) {
 
               {/* Spine Shadow */}
               <div
-                className="pointer-events-none absolute inset-y-0 left-1/2 z-30 w-[14px] -translate-x-1/2 sm:w-[18px]"
+                className="pointer-events-none absolute inset-y-0 left-1/2 z-30 hidden w-[18px] -translate-x-1/2 sm:block"
                 style={{
                   background:
                     "linear-gradient(90deg, transparent 0%, rgba(35,22,8,0.22) 42%, rgba(20,12,4,0.42) 50%, rgba(35,22,8,0.22) 58%, transparent 100%)",
                 }}
               />
 
-              {/* TRUE PRE-RENDERED TWO-SIDED 3D TURNING PAGE (works on mobile & desktop!) */}
+              {/* TRUE PRE-RENDERED TWO-SIDED 3D TURNING PAGE (on sm+ two-page spread) */}
               {flipState && (
                 <motion.div
                   key={flipState.key}
-                  className="pointer-events-none absolute inset-y-1 right-1 z-40 w-[calc(50%-4px)] sm:inset-y-1.5 sm:right-1.5 sm:w-[calc(50%-8px)]"
+                  className="pointer-events-none absolute inset-y-1.5 right-1.5 z-40 hidden w-[calc(50%-8px)] sm:block"
                   style={{
                     transformOrigin: "left center",
                     transformStyle: "preserve-3d",

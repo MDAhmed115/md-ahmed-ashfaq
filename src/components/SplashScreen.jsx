@@ -131,13 +131,6 @@ export default function SplashScreen({ onComplete }) {
             </span>
             <span className="text-[#d9a477] tabular-nums">{progress}%</span>
           </div>
-
-          <p
-            className="mt-5 text-center text-[11px] tracking-[0.08em] text-[#8b98a8] uppercase"
-            style={{ fontFamily: "var(--font-body)" }}
-          >
-            On mobile? Please use Desktop mode for the best experience
-          </p>
         </motion.div>
       </motion.div>
     </motion.div>
