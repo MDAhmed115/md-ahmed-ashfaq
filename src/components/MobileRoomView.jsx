@@ -1,5 +1,5 @@
-import React from "react";
-import { motion } from "framer-motion";
+import React, { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   DoorClosed,
   ExternalLink,
@@ -55,7 +55,17 @@ export default function MobileRoomView({
   onBackToDoor,
   onOpenFolder,
   onSwitchToBoard,
+  showRoomHint = false,
 }) {
+  const [hintVisible, setHintVisible] = useState(showRoomHint);
+
+  useEffect(() => {
+    setHintVisible(showRoomHint);
+    if (!showRoomHint) return;
+    const t = setTimeout(() => setHintVisible(false), 4500);
+    return () => clearTimeout(t);
+  }, [showRoomHint]);
+
   return (
     <div className="no-print relative flex h-full w-full flex-col overflow-y-auto bg-[#07090c] text-[#f2ece4]">
       {/* Subtle blurred Room 115 backdrop */}
@@ -94,14 +104,45 @@ export default function MobileRoomView({
           Room 115
         </span>
 
-        <button
-          type="button"
-          onClick={onSwitchToBoard}
-          className="font-heading flex items-center gap-1.5 rounded-full border border-amber-300/35 bg-amber-400/10 px-3 py-2 text-xs tracking-[0.08em] text-amber-200 uppercase transition active:scale-95"
-        >
-          <Eye className="h-3.5 w-3.5" />
-          <span>Room</span>
-        </button>
+        <div className="relative">
+          <button
+            type="button"
+            onClick={() => {
+              setHintVisible(false);
+              onSwitchToBoard();
+            }}
+            className="font-heading flex items-center gap-1.5 rounded-full border border-amber-300/50 bg-amber-400/15 px-3.5 py-2 text-xs sm:text-sm tracking-[0.1em] text-amber-200 uppercase transition hover:bg-amber-400/25 active:scale-95"
+          >
+            <Eye className="h-3.5 w-3.5" />
+            <span>Room View</span>
+          </button>
+
+          {/* Timed discovery popup pointing straight at the Room View button */}
+          <AnimatePresence>
+            {hintVisible && (
+              <motion.button
+                type="button"
+                onClick={() => {
+                  setHintVisible(false);
+                  onSwitchToBoard();
+                }}
+                initial={{ opacity: 0, y: -6, scale: 0.94 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -4, scale: 0.94 }}
+                transition={{ delay: 0.3, duration: 0.25 }}
+                className="absolute right-0 top-[calc(100%+10px)] z-50 w-[195px] rounded-lg border border-amber-300/75 bg-[#050608]/95 px-3 py-2 text-left shadow-[0_12px_28px_rgba(0,0,0,0.9),0_0_16px_rgba(252,211,77,0.22)]"
+              >
+                <span className="pointer-events-none absolute -top-[6px] right-6 h-2.5 w-2.5 rotate-45 border-t border-l border-amber-300/75 bg-[#050608]" />
+                <p
+                  className="text-[11px] font-bold leading-snug text-amber-100"
+                  style={{ fontFamily: "var(--font-body)" }}
+                >
+                  Switch to Room View
+                </p>
+              </motion.button>
+            )}
+          </AnimatePresence>
+        </div>
       </header>
 
       {/* Scrollable Content */}

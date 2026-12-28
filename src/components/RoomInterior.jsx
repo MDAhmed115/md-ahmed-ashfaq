@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { DoorClosed, ExternalLink } from "lucide-react";
+import { DoorClosed, ExternalLink, LayoutGrid } from "lucide-react";
 import portfolioData from "../data/portfolioData.json";
 import PinnedCardArt from "./PinnedCardArt";
 import FolderArt from "./FolderArt";
@@ -597,16 +597,33 @@ function DeskFolder({
   );
 }
 
+function shouldOpenRoomByDefault() {
+  if (typeof window === "undefined") return true;
+  // Opens Room View on desktops, laptops, and mobile browsers in Desktop mode (>= 900px).
+  // Opens Card View on normal mobile portrait/small screens (< 900px).
+  return window.innerWidth >= 900;
+}
+
 export default function RoomInterior({ onBackToDoor }) {
   const [hoveredId, setHoveredId] = useState(null);
   const [activeFolder, setActiveFolder] = useState(null); // null | "work" | "experience" | "cv"
   const [showNames, setShowNames] = useState(false);
-  const [forceBoardOnMobile, setForceBoardOnMobile] = useState(false);
+  const [showViewHint, setShowViewHint] = useState(true);
+  const [viewMode, setViewMode] = useState(() =>
+    shouldOpenRoomByDefault() ? "room" : "card"
+  );
   const [portraitOffset, setPortraitOffset] = useState({ x: 0, y: 0, rx: 0, ry: 0 });
   const scrollRef = useRef(null);
   const touchHoldTimer = useRef(null);
   const touchHoldActive = useRef(false);
   const namesTimerRef = useRef(null);
+
+  // Auto-hide the Room View toggle discovery popup after 4.5s
+  useEffect(() => {
+    if (!showViewHint) return;
+    const t = setTimeout(() => setShowViewHint(false), 4500);
+    return () => clearTimeout(t);
+  }, [showViewHint, viewMode]);
 
   // Show interactive object names alongside bobbing markers for 4.5s, then fade names away
   const triggerShowNames = (delayMs = 0) => {
@@ -726,29 +743,31 @@ export default function RoomInterior({ onBackToDoor }) {
       exit={{ opacity: 0 }}
       transition={{ duration: 0.75, ease: [0.22, 1, 0.36, 1] }}
     >
-      {/* Mobile-first crisp readable view (< 1024px) unless user switches to full board */}
-      {!forceBoardOnMobile && (
-        <div className="no-print h-full w-full lg:hidden">
+      {/* Card View (default on normal mobile; available on desktop/laptop via toggle!) */}
+      {viewMode === "card" && (
+        <div className="no-print h-full w-full">
           <MobileRoomView
             onBackToDoor={onBackToDoor}
             onOpenFolder={(id) => setActiveFolder(id)}
+            showRoomHint={showViewHint}
             onSwitchToBoard={() => {
-              setForceBoardOnMobile(true);
+              setViewMode("room");
+              setShowViewHint(true);
               triggerShowNames(250);
             }}
           />
         </div>
       )}
 
-      {/* Seamless revealing iris into Room 115 interactive board (desktop always, mobile optional) */}
+      {/* Seamless revealing iris into Room 115 interactive board (default on desktop & mobile Desktop mode) */}
       <motion.div
         ref={scrollRef}
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
         onTouchCancel={handleTouchEnd}
-        className={`no-print room-scroll-container h-full w-full items-center justify-start lg:flex lg:justify-center lg:overflow-hidden ${
-          forceBoardOnMobile ? "flex" : "hidden"
+        className={`no-print room-scroll-container h-full w-full items-center justify-start lg:justify-center lg:overflow-hidden ${
+          viewMode === "room" ? "flex" : "hidden"
         }`}
         initial={{
           clipPath: "circle(6% at 50% 48%)",
@@ -925,30 +944,66 @@ export default function RoomInterior({ onBackToDoor }) {
         }}
       />
 
-      {/* Back to Door control (desktop + optional mobile board mode) */}
-      <motion.button
-        type="button"
-        onClick={onBackToDoor}
-        initial={{ opacity: 0, y: -8 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.75, duration: 0.4 }}
-        className={`no-print font-heading fixed top-4 left-4 z-40 items-center gap-2 rounded-full border border-white/20 bg-black/70 px-5 py-2.5 text-sm sm:text-base tracking-[0.12em] text-amber-100 uppercase backdrop-blur-md transition hover:border-amber-300/60 hover:bg-black/90 hover:text-amber-200 lg:flex ${
-          forceBoardOnMobile ? "flex" : "hidden"
-        }`}
-      >
-        <DoorClosed className="h-4 w-4" />
-        <span>Back to Door</span>
-      </motion.button>
-
-      {/* Mobile button to switch back to readable cards view from the full room board */}
-      {forceBoardOnMobile && (
-        <button
+      {/* Back to Door control (shown in Room View) */}
+      {viewMode === "room" && (
+        <motion.button
           type="button"
-          onClick={() => setForceBoardOnMobile(false)}
-          className="no-print font-heading fixed top-4 right-4 z-40 flex items-center gap-1.5 rounded-full border border-amber-300/45 bg-black/80 px-4 py-2 text-xs tracking-[0.1em] text-amber-200 uppercase backdrop-blur-md lg:hidden"
+          onClick={onBackToDoor}
+          initial={{ opacity: 0, y: -8 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.75, duration: 0.4 }}
+          className="no-print font-heading fixed top-4 left-4 z-40 flex items-center gap-2 rounded-full border border-white/20 bg-black/70 px-5 py-2.5 text-sm sm:text-base tracking-[0.12em] text-amber-100 uppercase backdrop-blur-md transition hover:border-amber-300/60 hover:bg-black/90 hover:text-amber-200"
         >
-          <span>Card View</span>
-        </button>
+          <DoorClosed className="h-4 w-4" />
+          <span>Back to Door</span>
+        </motion.button>
+      )}
+
+      {/* Switch to Card View button + timed discovery popup — available on all devices */}
+      {viewMode === "room" && (
+        <div className="no-print fixed top-4 right-4 z-40">
+          <motion.button
+            type="button"
+            onClick={() => {
+              setHoveredId(null);
+              setViewMode("card");
+              setShowViewHint(true);
+            }}
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.75, duration: 0.4 }}
+            className="font-heading flex items-center gap-2 rounded-full border border-amber-300/45 bg-black/75 px-4 py-2.5 text-sm sm:text-base tracking-[0.1em] text-amber-200 uppercase backdrop-blur-md transition hover:border-amber-200 hover:bg-black/90 hover:text-white"
+          >
+            <LayoutGrid className="h-4 w-4" />
+            <span>Card View</span>
+          </motion.button>
+
+          <AnimatePresence>
+            {showViewHint && (
+              <motion.button
+                type="button"
+                onClick={() => {
+                  setHoveredId(null);
+                  setShowViewHint(false);
+                  setViewMode("card");
+                }}
+                initial={{ opacity: 0, y: -6, scale: 0.94 }}
+                animate={{ opacity: 1, y: 0, scale: 1 }}
+                exit={{ opacity: 0, y: -4, scale: 0.94 }}
+                transition={{ delay: 0.85, duration: 0.25 }}
+                className="absolute right-0 top-[calc(100%+10px)] z-50 w-[195px] rounded-lg border border-amber-300/75 bg-[#050608]/95 px-3 py-2 text-left shadow-[0_12px_28px_rgba(0,0,0,0.9),0_0_16px_rgba(252,211,77,0.22)]"
+              >
+                <span className="pointer-events-none absolute -top-[6px] right-6 h-2.5 w-2.5 rotate-45 border-t border-l border-amber-300/75 bg-[#050608]" />
+                <p
+                  className="text-[11px] font-bold leading-snug text-amber-100"
+                  style={{ fontFamily: "var(--font-body)" }}
+                >
+                  Switch to Card View
+                </p>
+              </motion.button>
+            )}
+          </AnimatePresence>
+        </div>
       )}
 
       {/* Open Desk Folder Modals — closing any folder re-shows names + markers! */}
